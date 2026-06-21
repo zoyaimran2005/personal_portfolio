@@ -3,16 +3,22 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 
-from home.views import home
+from index.views import index
 from bio.views import bio_site
 from education.views import education_site
 from skills.views import skills_site
 from experience.views import experience_site
 from projects.views import projects_site
 
+# urlpatterns = [
+#     path('admin/', admin.site.urls),
+#     path('', index, name='index'),
+# ]
+from django_distill import distill_path
+from index.views import index
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', home, name='home'),
+    distill_path('', index, name='index'),
 ]
 
 if settings.DEBUG:
