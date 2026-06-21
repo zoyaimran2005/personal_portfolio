@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal Portfolio</title>
-
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
@@ -25,158 +24,80 @@
             <a href="#projects">Projects</a>
         </div>
     </nav>
-
-
     <!-- BIO SECTION -->
-
     <section id="bio">
-
-        {% if bio %}
-
+       {% if bio %}
         <div class="profile-card">
-
             <img src="{{ bio.profile_picture.url }}" alt="Profile Picture">
-
             <h2 style="font-size: 35px;"><b>{{ bio.name }}</b></h2>
-
             <h3 style="font-size: 20px;">{{ bio.designation }}</h3>
-
             <p style="font-size: 20px;"><b>Age:</b> {{ bio.age }}</p>
-
             <p style="font-size: 20px;"><b>Email:</b> {{ bio.email }}</p>
-
             <p style="font-size: 20px;"><i>{{ bio.intro }}</i></p>
-
         </div>
-
         {% endif %}
-
     </section>
-
-
-
     <!-- EDUCATION SECTION -->
-
     <section id="education">
-
         <h1 class="section-title">Education</h1>
-
         {% for e in education %}
-
         <div class="card">
-
             <h2 style="color: aliceblue;">{{ e.degree }}</h2>
-
             <p><b>Institute:</b> {{ e.institute }}</p>
-
             <p><b>Grade:</b> {{ e.final_grade }}</p>
-
             <p><b>Duration:</b> {{ e.duration }}</p>
-
         </div>
-
         {% empty %}
-
         <p>No education records found.</p>
-
         {% endfor %}
-
     </section>
-
-
-
     <!-- SKILLS SECTION -->
-
     <section id="skills">
-
         <h1 class="section-title">Skills</h1>
-
         <div class="skills-container">
-
             {% for s in skills %}
-
             <div class="skill-box" style="font-size: 20px;">
                 {{ s.skill_name }}
             </div>
-
             {% empty %}
-
             <p>No skills added.</p>
-
             {% endfor %}
-
         </div>
 
     </section>
-
-
-
     <!-- EXPERIENCE SECTION -->
-
     <section id="experience">
-
         <h1 class="section-title">Experience</h1>
-
         {% for e in experience %}
-
         <div class="card">
-
             <h2 style="color: aliceblue;">{{ e.title }}</h2>
-
             <p><b>Organization:</b> {{ e.organization }}</p>
-
             <p><b>Duration:</b> {{ e.duration }}</p>
-
             <p>{{ e.description }}</p>
-
         </div>
-
         {% empty %}
-
         <p>No experience records found.</p>
-
         {% endfor %}
-
     </section>
-
-
-
     <!-- PROJECTS SECTION -->
-
     <section id="projects">
-
         <h1 class="section-title">Projects</h1>
-
         {% for p in projects %}
-
         <div class="card">
-
             <h2 style="color: aliceblue;">{{ p.title }}</h2>
-
             <p>{{ p.description }}</p>
-
             {% if p.github_link %}
                 <a href="{{ p.github_link }}" target="_blank">
                     View Project
                 </a>
             {% endif %}
-
         </div>
-
         {% empty %}
-
         <p>No projects added.</p>
-
         {% endfor %}
-
     </section>
-
-
-
     <!-- FOOTER -->
-
     <footer>
-
         <p>Personal Portfolio Website</p>
 
     </footer>
