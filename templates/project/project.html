@@ -1,0 +1,13 @@
+{% for p in projects %}
+
+<div class="record">
+
+<h2>{{ p.title }}</h2>
+
+<p>{{ p.description }}</p>
+
+<a href="{{ p.github_link }}">Github</a>
+
+</div>
+
+{% endfor %}
