@@ -18,6 +18,7 @@ from django_distill import distill_path
 from index.views import index
 
 urlpatterns = [
+     path('admin/', admin.site.urls),
     distill_path('', index, name='index'),
 ]
 
